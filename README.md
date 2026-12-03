@@ -1,19 +1,43 @@
-# Telegram AI Channel Moderator Bot
+# 🤖 Telegram-бот предрозкладки з ШІ-модерацією
 
-Telegram channel submission & moderation bot built with **aiogram** and **Groq API** (text + vision moderation).
-
-## Features
-- **AI Content Moderation (`Groq`):** Analyzes submitted text and images (`APPROVE` / `MAYBE` / `REJECT`) against channel safety rules (filters personal data, 18+, extremism, exact locations, license plates, fakes).
-- **Admin Review Workflow:** Sends flagged or pending posts to an admin group with inline Approve/Reject buttons before publishing to the target channel.
-- **Media Support:** Handles text posts and photo submissions with automatic base64 encoding for vision checks.
-
-## Setup
-```bash
-pip install aiogram groq
-# Configure API_TOKEN, GROQ_KEY, ADMIN_GROUP_ID, CHANNEL_ID in config.py / env
-python3 main.py
-```
+Асинхронний Telegram-бот на **aiogram** із вбудованою **ШІ-модерацією тексту та зображень** через **Groq API (LLM + Vision)** для автоматизації ведення Telegram-каналу.
 
 ---
-### 🇺🇦 Опис
-Бот-предрозкладка для Telegram-каналу з **ШІ-модерацією тексту та фото** через **Groq API** (`aiogram`). Перевіряє пости на заборонений контент, відправляє на підтвердження адмінам або публікує в канал.
+
+## ✨ Основні можливості
+
+- **ШІ-модерація контенту (`Groq`):**
+  - Перевіряє текст та фотографії (через base64 Vision) перед публікацією.
+  - Повертає вердикт: `APPROVE`, `MAYBE` або `REJECT`.
+  - Автоматично відсіює особисті дані, 18+, екстремізм, точні адреси/геолокації, номери авто, нікотин/снюс та дезінформацію.
+- **Зручний адмін-процес:**
+  - Пости, що потребують перевірки, надсилаються в адмін-групу з інлайн-кнопками **Схвалити / Відхилити**.
+  - Підтримує анонімну або авторську публікацію в канал з оформленим заголовком.
+- **Робота з медіа:**
+  - Приймає текстові пости та фото, автоматично завантажує зображення з Telegram для перевірки через Vision-модель.
+
+---
+
+## 📁 Структура проєкту
+
+- `main.py` — основна логіка бота, обробка повідомлень, ШІ-модерація та публікація в канал.
+- `config.py` — налаштування токенів, ID адмін-групи, ID каналу та валідація конфігурації.
+
+---
+
+## 🚀 Встановлення та запуск
+
+1. Клонуйте репозиторій:
+   ```bash
+   git clone https://github.com/Wano13158/Bot.git
+   cd Bot
+   ```
+2. Встановіть залежності:
+   ```bash
+   pip install aiogram groq
+   ```
+3. Вкажіть `API_TOKEN`, `GROQ_KEY`, `ADMIN_GROUP_ID` та `CHANNEL_ID` у `config.py` (або через змінні середовища).
+4. Запустіть бота:
+   ```bash
+   python3 main.py
+   ```
